@@ -1,0 +1,15 @@
+{
+  "sdk_version": "0.2.0",
+  "release": "v0.2.0-preview.1",
+  "checksums_url": "https://github.com/Free-IDE/FreeIDE/releases/download/v0.2.0-preview.1/SHA256SUMS",
+  "targets": {
+    "windows-x86_64": {
+      "url": "https://github.com/Free-IDE/FreeIDE/releases/download/v0.2.0-preview.1/FreeIDE-plugin-sdk-0.2.0-windows-x86_64.zip",
+      "sha256": "d7237ebeee1a2711f0ccc90a0fa4db54fb890311b962e39d83d1431ecf9396da"
+    },
+    "android-arm64": {
+      "url": "https://github.com/Free-IDE/FreeIDE/releases/download/v0.2.0-preview.1/FreeIDE-plugin-sdk-0.2.0-android-arm64.zip",
+      "sha256": "e9b8ca6c677e7350a8b93a3a3d061b6ec04b0e8ae13b69ea4ec023b130175530"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+/build/
+/build-*/
+/dist/
+/.sdk/
+/.sdks/
+*.hpk
+*.zip
+__pycache__/
+*.py[cod]
+/.idea/
+/.vscode/
+.DS_Store
