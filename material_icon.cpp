@@ -3,11 +3,15 @@
 
 #include "icon_map.h"
 
+#include <cstdint>
 #include <mutex>
+#include <span>
 #include <stdexcept>
 #include <string_view>
 #include <utility>
 
+static_assert(huxerui::pluginkit::Contract<freeide::plugins::IconTheme>::Info.version == 1,
+              "The Material theme needs the FreeIDE icon-theme v1 contract");
 static_assert(std::string_view(huxerui::pluginkit::detail::CppAbi) == FREEIDE_EXPECTED_PLUGIN_ABI,
               "Build with the configuration and C++ ABI of the published FreeIDE plugin SDK");
 
