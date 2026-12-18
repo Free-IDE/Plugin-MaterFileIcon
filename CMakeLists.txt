@@ -18,10 +18,11 @@ set(HUXERUI_HOME "$ENV{HUXERUI_HOME}" CACHE PATH "HuxerUI SDK directory")
 if (ANDROID)
     find_package(HuxerUI CONFIG REQUIRED PATHS "${HUXERUI_HOME}" NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH)
 elseif ((WIN32 AND MSVC AND CMAKE_CXX_COMPILER_ARCHITECTURE_ID STREQUAL "x64")
+        OR CMAKE_SYSTEM_NAME STREQUAL "Darwin"
         OR (CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64|x86_64|amd64)$"))
     find_package(HuxerUI CONFIG REQUIRED COMPONENTS shared HINTS "${HUXERUI_HOME}")
 else ()
-    message(FATAL_ERROR "This FreeIDE plugin package requires Android, Linux arm64/x86_64 (glibc), or Windows x64 with the MSVC ABI")
+    message(FATAL_ERROR "This FreeIDE plugin package requires Android, macOS, Linux arm64/x86_64 (glibc), or Windows x64 with the MSVC ABI")
 endif ()
 
 set(FREEIDE_PLUGIN_SDK "" CACHE PATH "FreeIDE plugin SDK directory for the selected build configuration")

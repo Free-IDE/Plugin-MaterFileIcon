@@ -1,6 +1,6 @@
 # Material Icon Theme for FreeIDE
 
-Standalone source repository for the `freeide.material_icon` native plugin, version **1.0.0**. It implements FreeIDE's `freeide.icon-themes` extension point through Lib-PluginKit. Supported targets include **Linux arm64 and x86_64 (glibc)**, **Windows x64 (MSVC ABI)** and **Android arm64**. Build against the public **FreeIDE plugin SDK 0.2.0**; a FreeIDE source checkout is not required.
+Standalone source repository for the `freeide.material_icon` native plugin, version **1.0.0**. It implements FreeIDE's `freeide.icon-themes` extension point through Lib-PluginKit. Supported targets include **Linux arm64 and x86_64 (glibc)**, **Windows x64 (MSVC ABI)**, **macOS arm64** and **Android arm64**. Build against the public **FreeIDE plugin SDK 0.2.0**; a FreeIDE source checkout is not required.
 
 The repository contains the original **1,192 64×64 PNGs** and **13,323 associations** from XIDE's Material Icon Theme 5.39.0 export, including light variants and file, language, folder, open-folder and root matching. The export used the Angular icon pack and resvg 0.45.1. These counts are checked from the actual files by the offline verifier.
 
@@ -96,7 +96,7 @@ cmake --build build/tests
 ctest --test-dir build/tests --output-on-failure
 ```
 
-The verifier checks PNG signatures, CRCs, dimensions and decompressed pixel streams; map syntax, defaults, references, duplicate selectors and safe asset paths; exact export counts; provenance and bundled license notices. CI runs these checks on Linux. It does not claim a Windows or Android release build.
+The verifier checks PNG signatures, CRCs, dimensions and decompressed pixel streams; map syntax, defaults, references, duplicate selectors and safe asset paths; exact export counts; provenance and bundled license notices. CI runs these checks on Linux. Pushes also build HPK packages on Linux x86-64, Windows x64 and macOS arm64.
 
 File matching tries the most specific relative path, filename, longest compound extension, optional language ID, then the default file icon. Paths accept either slash style and ASCII case folding. Folder matching uses open or closed tables, considers root associations when applicable, and falls back to the appropriate generic folder/root icon. Light entries override normal entries for the same key.
 
